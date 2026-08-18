@@ -1,5 +1,5 @@
 """
-    JuliaBBN
+    CosmoBBN
 
 Native Julia Big Bang nucleosynthesis, AlterBBN-inspired.
 
@@ -10,13 +10,13 @@ histories (stretch timelines, fossil extra density, tabulated or user
 # Example
 
 ```julia
-using JuliaBBN
+using CosmoBBN
 r = run_bbn()                          # both packs vs codes and vs observations
 r = run_bbn("configs/stretch_example.toml")
 r = run_bbn(; eta=6.1e-10, N_eff=3.5)
 ```
 """
-module JuliaBBN
+module CosmoBBN
 
 using TOML
 using LinearAlgebra

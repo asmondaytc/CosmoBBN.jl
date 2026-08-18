@@ -2,7 +2,7 @@
 # without editing the BBN solver.
 #
 # Reference technical note, August 2026 (working values).
-# Run:  julia --project=. -e 'using JuliaBBN; display(run_bbn("configs/residual_stretch.toml"))'
+# Run:  julia --project=. -e 'using CosmoBBN; display(run_bbn("configs/residual_stretch.toml"))'
 # Scan: julia --project=. examples/residual_stretch_bbn_scan.jl
 #
 # What this file is
@@ -15,7 +15,7 @@
 # Those numbers live at galaxy / supernova redshift. They do not enter
 # the BBN solver.
 #
-# What JuliaBBN can represent
+# What CosmoBBN can represent
 # ---------------------------
 # A frozen residual spatial stretch during the MeV era is a constant
 # conformal factor on the expansion: H(T) = H_SM(T) / S.

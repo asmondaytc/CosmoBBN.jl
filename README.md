@@ -1,4 +1,4 @@
-# JuliaBBN
+# CosmoBBN
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
@@ -17,7 +17,7 @@ work. It is not a decaying-relic or lepton-asymmetry code.
 ## Quick start
 
 ```julia
-using JuliaBBN
+using CosmoBBN
 
 r = run_bbn()                                      # SM, both method packs
 r = run_bbn("configs/extra_neutrino.toml")         # N_eff = 4.044
@@ -28,8 +28,8 @@ r = run_bbn(; eta=6.1e-10, N_eff=3.5)              # REPL overlays
 From a clone of this tree:
 
 ```sh
-git clone https://github.com/asmondaytc/JuliaBBN.jl.git JuliaBBN
-cd JuliaBBN
+git clone https://github.com/asmondaytc/CosmoBBN.jl.git CosmoBBN
+cd CosmoBBN
 julia --project=. -e 'using Pkg; Pkg.instantiate(); Pkg.test()'
 julia --project=. examples/hello_world.jl
 julia --project=. examples/theory_scan.jl    # writes examples/theory_scan.svg
@@ -38,8 +38,8 @@ julia --project=. examples/theory_scan.jl    # writes examples/theory_scan.svg
 ```julia
 # in another project, after General registration
 using Pkg
-Pkg.add("JuliaBBN")
-using JuliaBBN
+Pkg.add("CosmoBBN")
+using CosmoBBN
 ```
 
 MIT licensed (`LICENSE`). Version 0.1.0 — see `CHANGELOG.md`.
@@ -60,7 +60,7 @@ abundances, and a verdict on Yp and D/H.
 ## What you can test (TOML only)
 
 If the model’s BBN effect is “the universe expands differently” or
-“\(\eta\) or \(\tau_n\) is different,” use JuliaBBN. Do not edit the
+“\(\eta\) or \(\tau_n\) is different,” use CosmoBBN. Do not edit the
 solver.
 
 | Theory class | Typical paper | How |

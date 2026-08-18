@@ -461,7 +461,7 @@ Evaluate a user Julia file. The file may define any one of:
 - `hubble(T)` → H in s⁻¹
 - `stretch(T)` → S(T) wrapping `base`
 
-The file is evaluated in a sandbox that can see JuliaBBN types. `build_cosmology`
+The file is evaluated in a sandbox that can see CosmoBBN types. `build_cosmology`
 is deliberately *not* imported, so a user definition does not recurse into the
 factory. Two-arg `hubble(cosmo, T)` is provided; a user may add `hubble(T)`.
 """
@@ -469,8 +469,8 @@ function load_custom_cosmology(p::Parameters, base::AbstractCosmology)
     path = p.cosmology.file
     mod = Module(gensym(:CustomCosmology))
     Core.eval(mod, quote
-        import JuliaBBN
-        using JuliaBBN:
+        import CosmoBBN
+        using CosmoBBN:
             AbstractCosmology,
             StandardCosmology,
             StretchedCosmology,
@@ -485,7 +485,7 @@ function load_custom_cosmology(p::Parameters, base::AbstractCosmology)
             gstar,
             gstar_s,
             baryon_density
-        hubble(c::AbstractCosmology, T) = JuliaBBN.hubble(c, T)
+        hubble(c::AbstractCosmology, T) = CosmoBBN.hubble(c, T)
     end)
     Base.include(mod, path)
     return Base.invokelatest() do

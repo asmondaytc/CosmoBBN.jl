@@ -2,7 +2,7 @@
 
 ## 0.1.0 — 2026-08-18
 
-First public snapshot.
+First public snapshot. Package name **CosmoBBN** (General-registry AutoMerge cannot accept a `Julia…` name).
 
 - 9-isotope BBN; TOML overlays; replaceable `H(T)` (standard, stretch, fossil, custom, tabulated).
 - `methods = both | latest | traditional` with locks against AlterBBN v2 and PRIMAT 2021.

@@ -70,43 +70,43 @@ end
 
     # Forward rates positive in the BBN window
     for T9 in (0.05, 0.1, 0.5, 1.0, 5.0)
-        @test JuliaBBN.rate_pn_d(T9) > 0
-        @test JuliaBBN.rate_dd_nhe3(T9) > 0
-        @test JuliaBBN.rate_td_nhe4(T9) > 0
-        @test JuliaBBN.rate_he3d_phe4(T9) > 0
+        @test CosmoBBN.rate_pn_d(T9) > 0
+        @test CosmoBBN.rate_dd_nhe3(T9) > 0
+        @test CosmoBBN.rate_td_nhe4(T9) > 0
+        @test CosmoBBN.rate_he3d_phe4(T9) > 0
     end
     # Descouvemont 2004 Table VI adopted rates at T9 = 0.8 (cm³ s⁻¹ mol⁻¹)
-    @test JuliaBBN.rate_dp_he3_desc(0.8) ≈ 2.409e2 rtol=0.05
-    @test JuliaBBN.rate_dd_nhe3_desc(0.8) ≈ 1.034e7 rtol=0.05
-    @test JuliaBBN.rate_dd_pt_desc(0.8) ≈ 8.800e6 rtol=0.05
+    @test CosmoBBN.rate_dp_he3_desc(0.8) ≈ 2.409e2 rtol=0.05
+    @test CosmoBBN.rate_dd_nhe3_desc(0.8) ≈ 1.034e7 rtol=0.05
+    @test CosmoBBN.rate_dd_pt_desc(0.8) ≈ 8.800e6 rtol=0.05
     # latest overlays: LUNA d(p,γ) and Leonard d+d
-    @test JuliaBBN.rate_dp_he3_modern(0.8) > JuliaBBN.rate_dp_he3_desc(0.8)
-    @test JuliaBBN.rate_dd_nhe3_modern(0.8) > JuliaBBN.rate_dd_nhe3(0.8)
-    @test JuliaBBN.rate_dd_pt_modern(0.8) > JuliaBBN.rate_dd_pt(0.8)
-    @test JuliaBBN.rate_he3a_be7_modern(0.8) ≈ 4.932 rtol=0.05
-    @test JuliaBBN.rate_ta_li7_modern(0.8) ≈ 1.191e2 rtol=0.05
-    @test JuliaBBN.rate_he3d_phe4_modern(0.8) ≈ 6.254e7 rtol=0.05
-    @test JuliaBBN.rate_li7p_aa_modern(0.8) ≈ 1.314e5 rtol=0.05
-    @test JuliaBBN.rate_he3n_tp_modern(0.8) ≈ 4.864e8 rtol=0.05
+    @test CosmoBBN.rate_dp_he3_modern(0.8) > CosmoBBN.rate_dp_he3_desc(0.8)
+    @test CosmoBBN.rate_dd_nhe3_modern(0.8) > CosmoBBN.rate_dd_nhe3(0.8)
+    @test CosmoBBN.rate_dd_pt_modern(0.8) > CosmoBBN.rate_dd_pt(0.8)
+    @test CosmoBBN.rate_he3a_be7_modern(0.8) ≈ 4.932 rtol=0.05
+    @test CosmoBBN.rate_ta_li7_modern(0.8) ≈ 1.191e2 rtol=0.05
+    @test CosmoBBN.rate_he3d_phe4_modern(0.8) ≈ 6.254e7 rtol=0.05
+    @test CosmoBBN.rate_li7p_aa_modern(0.8) ≈ 1.314e5 rtol=0.05
+    @test CosmoBBN.rate_he3n_tp_modern(0.8) ≈ 4.864e8 rtol=0.05
     # ³H(d,n) and ⁷Be(n,p) fits are only quoted to T9max = 0.5 / 0.2
-    @test JuliaBBN.rate_td_nhe4_modern(0.1) ≈ 4.511e7 rtol=0.05
-    @test JuliaBBN.rate_be7n_li7p_modern(0.2) ≈ 2.539e9 rtol=0.05
-    @test JuliaBBN.rate_he3he3_2phe4(1.0) > 0
-    @test JuliaBBN.rate_li7d_naa(1.0) > 0
+    @test CosmoBBN.rate_td_nhe4_modern(0.1) ≈ 4.511e7 rtol=0.05
+    @test CosmoBBN.rate_be7n_li7p_modern(0.2) ≈ 2.539e9 rtol=0.05
+    @test CosmoBBN.rate_he3he3_2phe4(1.0) > 0
+    @test CosmoBBN.rate_li7d_naa(1.0) > 0
 
     # p(n,γ)D reverse is photodisintegration: large at high T
     T_hi = 1.0   # MeV, T9 ≈ 11.6
     T_lo = 0.05
-    rhob = JuliaBBN.baryon_mass_density(cosmo, T_hi)
+    rhob = CosmoBBN.baryon_mass_density(cosmo, T_hi)
     T9 = t9_from_mev(T_hi, c)
-    f = JuliaBBN.rate_pn_d(T9)
+    f = CosmoBBN.rate_pn_d(T9)
     r = 0.471 * 1e10 * T9^1.5 * exp(-25.82 / T9) * f
     @test r > f * rhob     # photo dominates capture at 1 MeV
 
     T9l = t9_from_mev(T_lo, c)
-    fl = JuliaBBN.rate_pn_d(T9l)
+    fl = CosmoBBN.rate_pn_d(T9l)
     rl = 0.471 * 1e10 * T9l^1.5 * exp(-25.82 / T9l) * fl
-    rhobl = JuliaBBN.baryon_mass_density(cosmo, T_lo)
+    rhobl = CosmoBBN.baryon_mass_density(cosmo, T_lo)
     @test rl < fl * rhobl  # capture wins at 0.05 MeV
 
     # Implicit step preserves baryon number and non-negativity

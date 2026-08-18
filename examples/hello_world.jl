@@ -3,7 +3,7 @@
 # From the package root:
 #   julia --project=. examples/hello_world.jl
 
-using JuliaBBN
+using CosmoBBN
 using Printf
 
 function print_snapshot(cosmo, Ts)
@@ -14,7 +14,7 @@ function print_snapshot(cosmo, Ts)
     end
 end
 
-println("=== JuliaBBN hello world ===\n")
+println("=== CosmoBBN hello world ===\n")
 
 println("1. Standard radiation-dominated BBN (all defaults)\n")
 std = run_bbn()

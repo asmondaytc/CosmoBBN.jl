@@ -5,7 +5,7 @@ the package default (standard-model expansion, `methods = "both"`).
 Run any of these with:
 
 ```julia
-using JuliaBBN
+using CosmoBBN
 run_bbn("configs/extra_neutrino.toml")
 ```
 

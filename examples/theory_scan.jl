@@ -5,7 +5,7 @@
 #
 # Writes examples/theory_scan.csv and examples/theory_scan.svg
 
-using JuliaBBN
+using CosmoBBN
 using Printf
 
 const OUT = joinpath(@__DIR__)

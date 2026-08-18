@@ -413,7 +413,7 @@ end
 
 function Base.show(io::IO, ::MIME"text/plain", p::Parameters)
     c = p.cosmology
-    println(io, "JuliaBBN parameters")
+    println(io, "CosmoBBN parameters")
     println(io, "  cosmology type : ", c.type)
     println(io, "  η              : ", c.eta)
     println(io, "  Ω_b h²         : ", c.omega_b_h2)

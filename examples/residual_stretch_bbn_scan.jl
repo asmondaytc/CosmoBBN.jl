@@ -2,14 +2,14 @@
 # No edits to the integrator or the nuclear network.
 #
 # Residual spatial stretch maps to H = H_SM / S. This scan varies
-# constant S and a late-time S(T). The output is the point of JuliaBBN:
+# constant S and a late-time S(T). The output is the point of CosmoBBN:
 # change the assumption, read Yp/D/H vs the measured early universe.
 # (A uniform or late Hubble stretch does not fix ⁷Li without moving D/H;
 # that is a result of the test, not the reason for the example.)
 #
 #   julia --project=. examples/residual_stretch_bbn_scan.jl
 
-using JuliaBBN
+using CosmoBBN
 using Printf
 
 const OBS = OBSERVED_PRIMORDIAL

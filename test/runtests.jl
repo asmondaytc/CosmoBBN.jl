@@ -1,7 +1,7 @@
-using JuliaBBN
+using CosmoBBN
 using Test
 
-@testset "JuliaBBN" begin
+@testset "CosmoBBN" begin
     include("test_parameters.jl")
     include("test_cosmology.jl")
     include("test_network.jl")
