@@ -1,0 +1,13 @@
+# One extra SM-like neutrino species.
+#
+# Textbook BBN bound: a fourth light neutrino speeds up the expansion,
+# freezes n/p out earlier, and raises Yp. Standard N_eff = 3.044 already
+# includes the three SM neutrinos plus non-instantaneous decoupling;
+# +1 is N_eff = 4.044. See Steigman, Ann. Rev. Nucl. Part. Sci. 57, 463
+# (2007) and the PDG BBN review.
+#
+# Expect: Yp well above the measured 0.245 ± 0.003 → verdict excluded.
+# That is the classic “BBN killed a fourth neutrino” result.
+
+[cosmology]
+N_eff = 4.044

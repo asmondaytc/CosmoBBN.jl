@@ -1,0 +1,19 @@
+# AlterBBN v2 Init_cosmomodel defaults (Arbey et al. 2018, arXiv:1806.11095).
+# methods = "traditional" is the apple-to-apple pack: SKM92 rates and
+# Kawano (no Coulomb) weak rates, plus their 2018 cosmology numbers.
+# Use this file for the locked stand_cosmo.x comparison, not as the
+# current-research default (that is run_bbn() / methods = "latest").
+
+[cosmology]
+type = "standard"
+eta = 6.09e-10
+N_eff = 3.046
+tau_n = 880.2
+
+[numerical]
+T_start = 10.0
+T_end = 0.001
+dlogT = 0.01
+
+[network]
+methods = "traditional"

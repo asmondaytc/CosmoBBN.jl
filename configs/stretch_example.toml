@@ -1,0 +1,12 @@
+# 20% slower expansion: H(T) = H_standard(T) / 1.2.
+#
+# The opposite of expansion_speedup.toml (Steigman ξ = 1.1).
+# A stretched timeline leaves more time for neutrons to decay and for
+# deuterium to burn, so Yp and D/H both fall.
+# The network never sees “stretch” — only hubble(cosmo, T).
+
+[cosmology]
+type = "stretch"
+stretch_mode = "hubble"
+stretch_law = "constant"
+stretch_S0 = 1.2

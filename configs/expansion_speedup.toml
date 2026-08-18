@@ -1,0 +1,18 @@
+# Steigman expansion speed-up: H = 1.1 × H_standard during BBN.
+#
+# Classic parameterization (Steigman, Ann. Rev. Nucl. Part. Sci. 57, 463
+# (2007)): ξ = H / H_SBBN. ξ = 1.1 is a 10% faster expansion — the same
+# kind of effect as extra radiation or a larger G, written as a stretch
+# of the Hubble rate rather than as N_eff.
+#
+# Here H(T) = H_std(T) / S, so S = 1/1.1 ≈ 0.909. Contrast
+# stretch_example.toml (S = 1.2), which is a *slower* expansion.
+#
+# Expect: higher Yp and higher D/H (less time to burn deuterium).
+# Compare the verdict to extra_neutrino.toml: same direction, different knob.
+
+[cosmology]
+type = "stretch"
+stretch_mode = "hubble"
+stretch_law = "constant"
+stretch_S0 = 0.90909

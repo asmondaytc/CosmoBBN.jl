@@ -1,0 +1,22 @@
+# Ordinary radiation-dominated BBN. Every key is optional: omitting this
+# file entirely is equivalent to loading these values.
+
+[cosmology]
+type = "standard"
+eta = 6.137e-10
+N_eff = 3.044
+tau_n = 878.4
+T_cmb = 2.7255
+
+[numerical]
+T_start = 10.0          # MeV
+T_end = 0.001           # MeV
+T_nucleosynthesis = 0.08
+dlogT = 0.01
+reltol = 1e-8
+
+[network]
+methods = "both"
+isotopes = ["n", "p", "D", "T", "He3", "He4", "Li6", "Li7", "Be7"]
+include_weak = true
+include_strong = true

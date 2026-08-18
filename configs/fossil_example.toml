@@ -1,0 +1,19 @@
+# Extra energy density during BBN (AlterBBN-style “dark density”).
+#
+#   ρ_extra(T) = A × ρ_SM(T) × (T / T_ref)^n
+#
+# A = 0.1, n = 0 is a constant 10% extra on top of the SM plasma at
+# every temperature — the worked example in AlterBBN v2 §2.2.1
+# (Arbey et al., Comput. Phys. Commun. 248, 106982 (2020)).
+# H rises by √1.1 ≈ 5%. Same *direction* as extra_neutrino.toml and
+# expansion_speedup.toml; the knob is ρ, not N_eff or a stretch factor.
+#
+# n = 0 keeps the extra component tracking the plasma. n ≠ 0 is a
+# different redshift (matter-like, decaying, …).
+
+[cosmology]
+type = "fossil"
+fossil_law = "fraction"
+fossil_A = 0.1
+fossil_n = 0.0
+fossil_T_ref = 1.0

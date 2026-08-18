@@ -1,0 +1,9 @@
+# Point at a user Julia file. The file may define any one of:
+#   build_cosmology(params) -> AbstractCosmology
+#   hubble(T)               -> H in s^-1
+#   stretch(T)              -> S(T) wrapping StandardCosmology
+# Path is resolved relative to this config file, then the working directory.
+
+[cosmology]
+type = "custom"
+file = "../examples/custom_expansion.jl"

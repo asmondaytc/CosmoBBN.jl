@@ -1,0 +1,14 @@
+# Neutron lifetime from the beam method, not the bottle/trap average.
+#
+# PDG 2024 bottle/trap average (our default) is τ_n = 878.4 s.
+# Beam measurements sit near 887.7 ± 2.2 s (Yue et al., Phys. Rev. Lett.
+# 111, 222501 (2013); the long-standing bottle–beam puzzle).
+# A longer lifetime leaves more neutrons at ⁴He formation, so Yp rises
+# by roughly (Δτ/τ)×0.7 ≈ 0.7%.
+#
+# Expect: a small shift in Yp, still usually compatible with the PDG
+# helium window. The point is that τ_n is an assumption, not a constant
+# of nature the solver invents.
+
+[cosmology]
+tau_n = 887.7

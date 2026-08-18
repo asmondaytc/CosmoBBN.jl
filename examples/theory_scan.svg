@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="520" viewBox="0 0 720 520">
+<rect width="720" height="520" fill="#fffaf3"/>
+<text x="360.0" y="22" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="15" font-weight="600" fill="#1a1a1a">Testing an expansion-history theory — stretch S, no solver edit</text>
+<text x="360.0" y="38" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="11" fill="#555">H = H_SM / S · green = compatible · amber = tension · red = excluded (Yp + D/H, obs⊕theory) · ⁷Li not used</text>
+<rect x="72.0" y="153.3" width="624.0" height="20.400000000000034" fill="#c8d8ee" />
+<rect x="72.0" y="158.40000000000003" width="624.0" height="10.199999999999989" fill="#9bb8dc" />
+<rect x="72.0" y="376.46000000000004" width="624.0" height="7.887999999999977" fill="#c8d8ee" />
+<rect x="72.0" y="378.432" width="624.0" height="3.94399999999996" fill="#9bb8dc" />
+<line x1="384.0" y1="36.0" x2="384.0" y2="240.0" stroke="#888" stroke-dasharray="4 3" stroke-width="1"/>
+<line x1="384.0" y1="268.0" x2="384.0" y2="472.0" stroke="#888" stroke-dasharray="4 3" stroke-width="1"/>
+<rect x="72.0" y="36.0" width="624.0" height="204.0" fill="none" stroke="#222" stroke-width="1.2"/>
+<rect x="72.0" y="268.0" width="624.0" height="204.0" fill="none" stroke="#222" stroke-width="1.2"/>
+<polyline fill="none" stroke="#333" stroke-width="1.4" points="72.0,68.3 134.4,87.9 196.8,106.4 259.2,123.8 321.6,140.2 384.0,155.7 446.4,170.4 508.8,184.4 571.2,197.7 633.6,210.3 696.0,222.4"/>
+<circle cx="72.0" cy="68.3" r="4" fill="#b02020" stroke="#111" stroke-width="0.6"/>
+<circle cx="134.4" cy="87.9" r="4" fill="#b02020" stroke="#111" stroke-width="0.6"/>
+<circle cx="196.8" cy="106.4" r="4" fill="#b02020" stroke="#111" stroke-width="0.6"/>
+<circle cx="259.2" cy="123.8" r="4" fill="#b02020" stroke="#111" stroke-width="0.6"/>
+<circle cx="321.6" cy="140.2" r="4" fill="#b02020" stroke="#111" stroke-width="0.6"/>
+<circle cx="384.0" cy="155.7" r="4" fill="#2a7a3a" stroke="#111" stroke-width="0.6"/>
+<circle cx="446.4" cy="170.4" r="4" fill="#b02020" stroke="#111" stroke-width="0.6"/>
+<circle cx="508.8" cy="184.4" r="4" fill="#b02020" stroke="#111" stroke-width="0.6"/>
+<circle cx="571.2" cy="197.7" r="4" fill="#b02020" stroke="#111" stroke-width="0.6"/>
+<circle cx="633.6" cy="210.3" r="4" fill="#b02020" stroke="#111" stroke-width="0.6"/>
+<circle cx="696.0" cy="222.4" r="4" fill="#b02020" stroke="#111" stroke-width="0.6"/>
+<polyline fill="none" stroke="#333" stroke-width="1.4" points="72.0,258.0 134.4,292.7 196.8,321.4 259.2,345.6 321.6,366.1 384.0,383.8 446.4,399.1 508.8,412.5 571.2,424.3 633.6,434.7 696.0,444.0"/>
+<circle cx="72.0" cy="258.0" r="4" fill="#b02020" stroke="#111" stroke-width="0.6"/>
+<circle cx="134.4" cy="292.7" r="4" fill="#b02020" stroke="#111" stroke-width="0.6"/>
+<circle cx="196.8" cy="321.4" r="4" fill="#b02020" stroke="#111" stroke-width="0.6"/>
+<circle cx="259.2" cy="345.6" r="4" fill="#b02020" stroke="#111" stroke-width="0.6"/>
+<circle cx="321.6" cy="366.1" r="4" fill="#b02020" stroke="#111" stroke-width="0.6"/>
+<circle cx="384.0" cy="383.8" r="4" fill="#2a7a3a" stroke="#111" stroke-width="0.6"/>
+<circle cx="446.4" cy="399.1" r="4" fill="#b02020" stroke="#111" stroke-width="0.6"/>
+<circle cx="508.8" cy="412.5" r="4" fill="#b02020" stroke="#111" stroke-width="0.6"/>
+<circle cx="571.2" cy="424.3" r="4" fill="#b02020" stroke="#111" stroke-width="0.6"/>
+<circle cx="633.6" cy="434.7" r="4" fill="#b02020" stroke="#111" stroke-width="0.6"/>
+<circle cx="696.0" cy="444.0" r="4" fill="#b02020" stroke="#111" stroke-width="0.6"/>
+<text x="18" y="138.0" transform="rotate(-90 18 138.0)" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="12" fill="#222">Yp</text>
+<text x="18" y="370.0" transform="rotate(-90 18 370.0)" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="12" fill="#222">D/H</text>
+<text x="384.0" y="506" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="12" fill="#222">S  (H = H_SM / S;  S = 1 is standard BBN)</text>
+<text x="72.0" y="492" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="10" fill="#333">0.75</text>
+<text x="196.79999999999995" y="492" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="10" fill="#333">0.85</text>
+<text x="321.5999999999999" y="492" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="10" fill="#333">0.95</text>
+<text x="446.40000000000003" y="492" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="10" fill="#333">1.05</text>
+<text x="571.1999999999998" y="492" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="10" fill="#333">1.15</text>
+<text x="696.0" y="492" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="10" fill="#333">1.25</text>
+<text x="66.0" y="209.0" text-anchor="end" font-family="ui-sans-serif,sans-serif" font-size="10" fill="#333">0.22</text>
+<text x="66.0" y="166.50000000000003" text-anchor="end" font-family="ui-sans-serif,sans-serif" font-size="10" fill="#333">0.245</text>
+<text x="66.0" y="106.99999999999997" text-anchor="end" font-family="ui-sans-serif,sans-serif" font-size="10" fill="#333">0.28</text>
+<text x="66.0" y="454.6" text-anchor="end" font-family="ui-sans-serif,sans-serif" font-size="10" fill="#333">1.5e-5</text>
+<text x="66.0" y="383.2" text-anchor="end" font-family="ui-sans-serif,sans-serif" font-size="10" fill="#333">2.55e-5</text>
+<text x="66.0" y="318.6" text-anchor="end" font-family="ui-sans-serif,sans-serif" font-size="10" fill="#333">3.5e-5</text>
+<text x="384.0" y="34.0" text-anchor="middle" font-family="ui-sans-serif,sans-serif" font-size="9" fill="#555">SM</text>
+<text x="80.0" y="50.0" font-family="ui-sans-serif,sans-serif" font-size="9" fill="#345">shaded: PDG 1σ / 2σ</text>
+</svg>

@@ -1,0 +1,47 @@
+# Residual Spatial Stretch — worked example of testing a theory
+# without editing the BBN solver.
+#
+# Reference technical note, August 2026 (working values).
+# Run:  julia --project=. -e 'using JuliaBBN; display(run_bbn("configs/residual_stretch.toml"))'
+# Scan: julia --project=. examples/residual_stretch_bbn_scan.jl
+#
+# What this file is
+# -----------------
+# The note is a late-time geometric extension of GR: a weak-field
+# acceleration law (a_S, coherence ℓ_c, external-field boost B) and a
+# distance–redshift law
+#   D(z) = (c/H0) z (1 + A ln(1 + z/z_f))
+# with H0 = 71.28 km s⁻¹ Mpc⁻¹, A = 0.8248, z_f = 1.3112.
+# Those numbers live at galaxy / supernova redshift. They do not enter
+# the BBN solver.
+#
+# What JuliaBBN can represent
+# ---------------------------
+# A frozen residual spatial stretch during the MeV era is a constant
+# conformal factor on the expansion: H(T) = H_SM(T) / S.
+# That is cosmology.type = "stretch", not extra ρ (the note has no
+# particle dark matter and no cosmological-constant fluid).
+#
+# What the note does *not* yet specify
+# ------------------------------------
+# Open item 4: joint early-universe consistency (CMB + BAO) under this
+# expansion history. Section 6 origin sketches are explicitly not part
+# of the reference document. So there is no locked S at T ~ 1 MeV.
+#
+# Working choice in this file
+# ---------------------------
+# S0 = 1  →  BBN expansion is standard Friedmann. Running this file
+# is the honest BBN content of the note as written: galactic/D(z)
+# parameters stay in comments; the MeV Hubble rate is unchanged until
+# you set a BBN-era S from a later derivation.
+#
+# To probe a frozen residual at BBN, change only stretch_S0
+# (S0 > 1 → slower H, more n decay, lower Yp;
+#  S0 < 1 → faster H, higher Yp).
+# Do not put a_S, A, or z_f here — they are the wrong epoch.
+
+[cosmology]
+type = "stretch"
+stretch_mode = "hubble"
+stretch_law = "constant"
+stretch_S0 = 1.0

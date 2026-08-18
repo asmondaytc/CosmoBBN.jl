@@ -1,0 +1,16 @@
+# PRIMAT 2021 standard-model lock (Pitrou, Coc, Uzan, Vangioni,
+# MNRAS 502, 2474 (2021), arXiv:2011.11320, Table 2 "This work").
+#
+# Gold-standard current-research comparison, not the AlterBBN 2018 stack.
+# Cosmology: Planck 2018 CMB+BAO Ω_b h², N_eff = 3.044, τ_n = 879.4 s.
+# Methods: latest (Descouvemont + LUNA d(p,γ) + Leonard d+d, full weak).
+
+[cosmology]
+type = "standard"
+omega_b_h2 = 0.02242
+N_eff = 3.044
+tau_n = 879.4
+T_cmb = 2.7255
+
+[network]
+methods = "latest"
