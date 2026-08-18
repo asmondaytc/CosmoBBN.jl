@@ -28,7 +28,7 @@ r = run_bbn(; eta=6.1e-10, N_eff=3.5)              # REPL overlays
 From a clone of this tree:
 
 ```sh
-git clone <this-repo> JuliaBBN
+git clone https://github.com/asmondaytc/JuliaBBN.jl.git JuliaBBN
 cd JuliaBBN
 julia --project=. -e 'using Pkg; Pkg.instantiate(); Pkg.test()'
 julia --project=. examples/hello_world.jl
@@ -36,9 +36,9 @@ julia --project=. examples/theory_scan.jl    # writes examples/theory_scan.svg
 ```
 
 ```julia
-# in another project
+# in another project, after General registration
 using Pkg
-Pkg.develop(path="path/to/JuliaBBN")
+Pkg.add("JuliaBBN")
 using JuliaBBN
 ```
 
