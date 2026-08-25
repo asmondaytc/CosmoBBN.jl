@@ -1,7 +1,7 @@
 name = "CosmoBBN"
 uuid = "f5753c59-3cdd-40f5-ad41-10de3124e4f9"
 authors = ["Ted"]
-version = "0.1.0"
+version = "0.1.1"
 
 [deps]
 LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"

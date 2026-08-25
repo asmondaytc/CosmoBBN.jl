@@ -75,6 +75,11 @@ end
 
 Cosmic time in seconds at photon temperature `T`, integrating dt = dT / Ṫ
 from `T_high` down to `T`. Override if you have a closed form.
+
+`T_high` defaults to 50 MeV, above the integrator's `T_start` (10 MeV).
+A stretch `S(T)` is therefore evaluated on `[T_end/2, T_high]`, not only
+on the abundance-stepping window. `S ≤ 0` anywhere on that range is
+unphysical; [`run_bbn`](@ref) reports it as `success = false`.
 """
 function time_of_T(cosmo::AbstractCosmology, T; T_high=50.0, n=256)
     T >= T_high && return 1 / (2 * hubble(cosmo, T_high))
@@ -186,7 +191,9 @@ First-class stretch timeline on top of any [`AbstractCosmology`](@ref).
 - `mode = :time`: `t(T) = S(T) * t_base(T)`, and H is recovered from Ṫ so the
   network still only sees the abstract interface.
 
-`S(T) = 1` reproduces `base` exactly.
+`S(T) = 1` reproduces `base` exactly. `S(T)` must stay positive on
+`[T_end/2, 50 MeV]` (`time_of_T`'s default `T_high`, and the weak-rate
+table). Unphysical `S` is a failed run, not an exception.
 """
 struct StretchedCosmology{B,S} <: AbstractCosmology
     base::B

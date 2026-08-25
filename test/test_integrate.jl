@@ -1,3 +1,5 @@
+using LinearAlgebra
+
 @testset "integrator and hello-world run" begin
     r = run_bbn()
     @test r isa BBNCompare
@@ -46,4 +48,21 @@
     @test r4.parameters.cosmology.eta ≈ 6.1e-10
     @test r4.success
     @test r4.Yp > 0.2
+
+    # S(T)<0 at time_of_T's T_high=50 MeV (still S>0 on 10→0.001). Failed
+    # run, not a throw. Numbers from BBsolver hours-run eval #4244.
+    r_s = run_bbn(; methods="latest", cosmology_type="stretch",
+                  stretch_mode="hubble", stretch_law="power",
+                  stretch_S0=0.749008, stretch_A=-0.021499333,
+                  stretch_n=0.85994, stretch_T_ref=0.32459041)
+    @test r_s isa BBNResult
+    @test !r_s.success
+    @test occursin("stretch factor", r_s.message)
+
+    # Same class of overlay failure as a singular 9-isotope Euler step:
+    # caught as success=false, not thrown. (The hours-run SingularException
+    # cases were combo overlays; the T=50 DomainError above is the
+    # reproducible stretch-only crash.)
+    @test CosmoBBN._is_unphysical_overlay(LinearAlgebra.SingularException(9))
+    @test !CosmoBBN._is_unphysical_overlay(ArgumentError("unknown stretch mode"))
 end

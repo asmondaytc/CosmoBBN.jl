@@ -358,6 +358,15 @@ function _defaults_from(p::Parameters)
     )
 end
 
+# Overlay pathologies CosmoBBN used to throw out of `run_bbn`. Other numeric
+# failures (max_steps, dT/dt, non-finite Y) already return success=false.
+# DomainError: S(T)≤0 or ρ<0 (often at time_of_T's T_high = 50 MeV).
+# SingularException(9): implicit Euler (I + Δt A) \ Y on the 9-isotope net
+# when S is huge (high n, low T_ref) and Δt blows up.
+_is_unphysical_overlay(e::DomainError) = true
+_is_unphysical_overlay(e::LinearAlgebra.SingularException) = true
+_is_unphysical_overlay(_) = false
+
 function _integrate(p::Parameters{S}, cosmo::AbstractCosmology, net::Network) where {S}
     nset = p.numerical
     T = S(nset.T_start)
@@ -372,9 +381,9 @@ function _integrate(p::Parameters{S}, cosmo::AbstractCosmology, net::Network) wh
     Awork = zeros(S, length(net), length(net))
 
     Ts = S[T]
-    t = S(time_of_T(cosmo, T))
-    ts = S[t]
-    Hs = S[hubble(cosmo, T)]
+    t = zero(S)
+    ts = S[zero(S)]
+    Hs = S[S(NaN)]
     Yhist = S[Y[i] for i in 1:length(net), _ in 1:1]
 
     n_over_p = Y[net["n"]] / max(Y[net["p"]], eps(S))
@@ -384,48 +393,62 @@ function _integrate(p::Parameters{S}, cosmo::AbstractCosmology, net::Network) wh
     message = ""
     steps = 0
 
-    # Implicit Euler is stable on a geometric T grid. Adaptive refinement
-    # of Δln T is unnecessary and was collapsing to million-step crawls.
-    while T > Tend
-        steps += 1
-        if steps > nset.max_steps
-            success = false
-            message = "hit max_steps=$(nset.max_steps) at T=$T MeV"
-            break
-        end
+    try
+        t = S(time_of_T(cosmo, T))
+        ts[1] = t
+        Hs[1] = S(hubble(cosmo, T))
 
-        T_next = max(T * exp(-dlogT), Tend)
-        T_mid = sqrt(T * T_next)
-        Tdot = dTdt(cosmo, T_mid)
-        if !(Tdot < 0)
-            success = false
-            message = "dT/dt is not negative at T=$T_mid MeV (got $Tdot)"
-            break
-        end
-        Δt = (T_next - T) / Tdot
-        if Δt <= 0
-            success = false
-            message = "non-positive Δt=$Δt at T=$T"
-            break
-        end
+        # Implicit Euler is stable on a geometric T grid. Adaptive refinement
+        # of Δln T is unnecessary and was collapsing to million-step crawls.
+        while T > Tend
+            steps += 1
+            if steps > nset.max_steps
+                success = false
+                message = "hit max_steps=$(nset.max_steps) at T=$T MeV"
+                break
+            end
 
-        implicit_step!(Y, Δt, T_mid, cosmo, net; weak=weak, A=Awork)
-        if any(!isfinite, Y)
-            success = false
-            message = "non-finite abundance at T=$T_mid MeV"
-            break
+            T_next = max(T * exp(-dlogT), Tend)
+            T_mid = sqrt(T * T_next)
+            Tdot = dTdt(cosmo, T_mid)
+            if !(Tdot < 0)
+                success = false
+                message = "dT/dt is not negative at T=$T_mid MeV (got $Tdot)"
+                break
+            end
+            Δt = (T_next - T) / Tdot
+            if Δt <= 0
+                success = false
+                message = "non-positive Δt=$Δt at T=$T"
+                break
+            end
+
+            implicit_step!(Y, Δt, T_mid, cosmo, net; weak=weak, A=Awork)
+            if any(!isfinite, Y)
+                success = false
+                message = "non-finite abundance at T=$T_mid MeV"
+                break
+            end
+
+            T = T_next
+            t += Δt
+            push!(Ts, T)
+            push!(ts, t)
+            push!(Hs, hubble(cosmo, T))
+            Yhist = hcat(Yhist, Y)
+
+            if !captured_np && T <= Tnuc
+                n_over_p = Y[net["n"]] / max(Y[net["p"]], eps(T))
+                captured_np = true
+            end
         end
-
-        T = T_next
-        t += Δt
-        push!(Ts, T)
-        push!(ts, t)
-        push!(Hs, hubble(cosmo, T))
-        Yhist = hcat(Yhist, Y)
-
-        if !captured_np && T <= Tnuc
-            n_over_p = Y[net["n"]] / max(Y[net["p"]], eps(T))
-            captured_np = true
+    catch e
+        e isa InterruptException && rethrow()
+        if _is_unphysical_overlay(e)
+            success = false
+            message = sprint(showerror, e)
+        else
+            rethrow()
         end
     end
 

@@ -42,7 +42,7 @@ Pkg.add("CosmoBBN")
 using CosmoBBN
 ```
 
-MIT licensed (`LICENSE`). Version 0.1.0 — see `CHANGELOG.md`.
+MIT licensed (`LICENSE`). Version 0.1.1 — see `CHANGELOG.md`.
 
 ![Yp and D/H versus stretch S, with PDG bands](examples/theory_scan.svg)
 
@@ -121,7 +121,10 @@ stretch_law = "constant"   # or "power", "log"
 stretch_S0 = 1.2           # H = H_std / 1.2
 ```
 
-Power-law: `S(T) = S0 + A (T / T_ref)^n`. Custom `H(T)`:
+Power-law: `S(T) = S0 + A (T / T_ref)^n`. `S(T)` must stay positive on
+`[T_end/2, 50 MeV]` — `time_of_T` integrates from 50 MeV, above the
+abundance stepper's 10 MeV start. Unphysical `S` or a singular network
+step returns `success = false` rather than throwing. Custom `H(T)`:
 
 ```toml
 [cosmology]
